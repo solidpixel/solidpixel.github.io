@@ -52,12 +52,12 @@ independent entities, predating the modern warp/wave designs we see today.
 Cores could issue multiple operations per clock from a single thread, but
 typically relied on static compile-time scheduling techniques such as VLIW
 instruction bundles and SIMD vector operations. These pipelines could be very
-fast, but relied upon the shader compiler being able to to find the parallelism
+fast, but relied upon the shader compiler being able to find the parallelism
 inside each thread to fill the available width of the data path.
 
 Compilers break programs into basic blocks, which are sets of instructions that
 are guaranteed to be executed together. When bundling sets of instructions from
-one thead to fill these wide pipelines, compilers will generally be restricted
+one thread to fill these wide pipelines, compilers will generally be restricted
 to bundling from within a single basic block. Branches are "bad" in this
 architecture because they break up the program into smaller basic blocks, and
 therefore give the compiler a smaller pool of instructions to use when trying

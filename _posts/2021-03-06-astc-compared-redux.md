@@ -32,7 +32,7 @@ alternative ASTC compressors. When we looked at the performance of astcenc 1.7
 compared to ISPC TexComp's ASTC compressor (called ITC for the rest of blog)
 the scale of the performance deficit was clear.
 
-![asctenc 1.7 vs ISPC TexComp]({{ "../../../assets/images/astcispc2/00-1.7-vs-ispctc.png" | relative_url }}){:.center-image}
+![astcenc 1.7 vs ISPC TexComp]({{ "../../../assets/images/astcispc2/00-1.7-vs-ispctc.png" | relative_url }}){:.center-image}
 
 It's true that astcenc 1.7 in `-medium` has measurably better image quality
 than ITC, with image quality increases averaging 1.5 dB, but it's ~20 times
@@ -94,13 +94,13 @@ are the easiest to compress and give the best PSNR. In absolute terms there has
 been a significant speedup, with around an order of magnitude speed
 improvement.
 
-![asctenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/01-2.5-vs-1.7-4x4.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/01-2.5-vs-1.7-4x4.png" | relative_url }}){:.center-image}
 
 It's clear that `-fast` and `-fastest` have improved a lot, but for the higher
 quality mode much of the detail is squashed on the left-hand side, so the
 zoomed chart below gives a bit more detail:
 
-![asctenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/03-2.5-vs-1.7-zoom-4x4.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/03-2.5-vs-1.7-zoom-4x4.png" | relative_url }}){:.center-image}
 
 The nice result here is that we can see that the new codec's `-thorough` is now
 measurably faster than the 1.7's `-medium`, and `-medium` is slightly faster
@@ -112,7 +112,7 @@ Nothing comes for free and we reviewed and re-tuned many of the heuristics and
 refinement passes in the codec to find a sweet spot of image quality
 improvement vs processing cost.
 
-![asctenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/02-2.5-vs-1.7-rel-4x4.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/02-2.5-vs-1.7-rel-4x4.png" | relative_url }}){:.center-image}
 
 The typical speedup we see on these images is between 8.5x and 11.5x, and an
 average image quality loss is just 0.05dB for `-thorough` and 0.1dB for
@@ -130,7 +130,7 @@ opportunity of both "faster" and "better image quality". Let's look at the
 relative performance with a one quality level skew in the comparison (e.g.
 compare 2.5 `-thorough` against 1.7 `-medium`, etc).
 
-![asctenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/04-2.5-vs-1.7-rel-skew-4x4.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs 1.7 4x4 blocks]({{ "../../../assets/images/astcispc2/04-2.5-vs-1.7-rel-skew-4x4.png" | relative_url }}){:.center-image}
 
 This shows that, by using `-thorough` in 2.5, you would get an average of 0.3
 dB quality improvement compared to 1.7's `-medium`, but still benefit from an
@@ -144,15 +144,15 @@ The general trends we see for 6x6 blocks are very similar to the 4x4 blocks,
 although the relative speed ups are larger, and the relative quality drops are
 larger.
 
-![asctenc 2.5 vs 1.7 6x6 blocks]({{ "../../../assets/images/astcispc2/05-2.5-vs-1.7-6x6.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs 1.7 6x6 blocks]({{ "../../../assets/images/astcispc2/05-2.5-vs-1.7-6x6.png" | relative_url }}){:.center-image}
 
-![asctenc 2.5 vs 1.7 6x6 blocks]({{ "../../../assets/images/astcispc2/06-2.5-vs-1.7-zoom-6x6.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs 1.7 6x6 blocks]({{ "../../../assets/images/astcispc2/06-2.5-vs-1.7-zoom-6x6.png" | relative_url }}){:.center-image}
 
 For the most heavily used modes we see speedups of up to 15x, but we also see
 larger PSNR losses. The losses for `-thorough`, `-medium`, all approximately
 double to an average of 0.1dB and 0.2dB respectively.
 
-![asctenc 2.5 vs 1.7 6x6 blocks]({{ "../../../assets/images/astcispc2/07-2.5-vs-1.7-rel-6x6.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs 1.7 6x6 blocks]({{ "../../../assets/images/astcispc2/07-2.5-vs-1.7-rel-6x6.png" | relative_url }}){:.center-image}
 
 Here you can also see the impact of the rebalancing of the `-fastest` mode,
 seeing the a significant increase in quality compared to 1.7 despite the faster
@@ -173,7 +173,7 @@ is similar to ITC's fastest mode, but given it's low image quality I discount
 it from further consideration here as I wouldn't expect anyone to ship content
 based on it.
 
-![asctenc 2.5 vs ITC 4x4 blocks]({{ "../../../assets/images/astcispc2/10-2.5-vs-itc-4x4.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs ITC 4x4 blocks]({{ "../../../assets/images/astcispc2/10-2.5-vs-itc-4x4.png" | relative_url }}){:.center-image}
 
 Our `-fast` mode is better than ITC's slow mode, averaging ~0.5dB better PSNR
 and ~3x faster relative performance. It also has a much better lower bound on
@@ -184,13 +184,13 @@ However, it's not a universal win everywhere on quality, some images are worse
 by up to 0.6 dB, even though the average is still a significant "win" for
 astcenc.
 
-![asctenc 2.5 vs ITC 4x4 blocks]({{ "../../../assets/images/astcispc2/11-2.5-vs-itc-rel-4x4.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs ITC 4x4 blocks]({{ "../../../assets/images/astcispc2/11-2.5-vs-itc-rel-4x4.png" | relative_url }}){:.center-image}
 
 One of my goals with this work was to enable higher quality compression,
 allowing users to leverage the more thorough search qualities that astcenc can
 provide, so let's compare astcenc `-medium` against ITC's slow mode.
 
-![asctenc 2.5 vs ITC 4x4 blocks]({{ "../../../assets/images/astcispc2/12-2.5-vs-itc-rel2-4x4.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs ITC 4x4 blocks]({{ "../../../assets/images/astcispc2/12-2.5-vs-itc-rel2-4x4.png" | relative_url }}){:.center-image}
 
 We've not quite caught up, but now astcenc `-medium` is now a really plausible
 alternative to ITC's slow search. It is still slower, averaging half the speed,
@@ -204,7 +204,7 @@ For 6x6 blocks the story is a little different. Here we can see that although
 the performance of `-fast` is similar, splitting the two ITC profiles, astcenc
 comes off worse on quality.
 
-![asctenc 2.5 vs ITC 6x6 blocks]({{ "../../../assets/images/astcispc2/13-2.5-vs-itc-6x6.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs ITC 6x6 blocks]({{ "../../../assets/images/astcispc2/13-2.5-vs-itc-6x6.png" | relative_url }}){:.center-image}
 
 Many of the images using `-fast` are worse image quality than ITC's slow
 profile, with an average loss of 0.3 dB, and a peak loss of 0..9 dB. These are
@@ -214,14 +214,14 @@ to use the new tunable quality parameter for astcenc to try and dial the
 quality back up, for some lost performance. You're no longer bound by the fixed
 presets).
 
-![asctenc 2.5 vs ITC 6x6 blocks]({{ "../../../assets/images/astcispc2/14-2.5-vs-itc-rel-6x6.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs ITC 6x6 blocks]({{ "../../../assets/images/astcispc2/14-2.5-vs-itc-rel-6x6.png" | relative_url }}){:.center-image}
 
 The good news is that the comparison with astcenc `-medium` remains true, and
 we can see that for a similar slowdown (just under half the speed), you get
 an average improvement of 0.5 dB. Not as large as before, but still a very
 visible improvement that's worth aiming for.
 
-![asctenc 2.5 vs ITC 6x6 blocks]({{ "../../../assets/images/astcispc2/15-2.5-vs-itc-rel2-6x6.png" | relative_url }}){:.center-image}
+![astcenc 2.5 vs ITC 6x6 blocks]({{ "../../../assets/images/astcispc2/15-2.5-vs-itc-rel2-6x6.png" | relative_url }}){:.center-image}
 
 ## Conclusions
 

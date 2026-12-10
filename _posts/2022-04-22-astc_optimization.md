@@ -11,7 +11,7 @@ at some of the techniques I used, and a few that I tried that didn't work.
 ## The Pareto frontier
 
 Before I dive into details of the software optimization techniques, I need to
-talk about the the Pareto frontier and how it relates to users deploying
+talk about the Pareto frontier and how it relates to users deploying
 compressors in real production environments.
 
 A lossy compressor for GPU textures has two main properties we are concerned
@@ -238,7 +238,7 @@ data-centric coding decisions are inherently unpredictable, so half the time
 you hit them you will pay the misprediction penalty.
 
 The fix here is relatively simple - ban data-dependent branches in the critical
-parts of the the codec unless they are branching over a _lot_ of work. For
+parts of the codec unless they are branching over a _lot_ of work. For
 small branch paths simply compute both paths and use a SIMD `select`
 instruction to pick the result you want.
 

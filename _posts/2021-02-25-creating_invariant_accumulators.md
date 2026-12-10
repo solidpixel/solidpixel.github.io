@@ -364,7 +364,7 @@ run off into the weeds ...
 ### Problem 8: Stable min/max lane select
 
 While not related to accumulators, when [@aras_p](https://twitter.com/aras_p)
-contributed the new vector-length-agonistic SIMD last year, he found an issue
+contributed the new vector-length-agnostic SIMD last year, he found an issue
 caused by code responsible for finding the index of the smallest value in a
 data set.
 
